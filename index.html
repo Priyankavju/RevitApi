@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0B0B0B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>RevitCode Daily</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0B0B0B;color:#F5F5F5;min-height:100vh;padding-bottom:86px;-webkit-font-smoothing:antialiased}
+header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#0B0B0B;border-bottom:1px solid #262626;position:sticky;top:0;z-index:5}
+header b{font-size:14px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.mark{display:inline-block;width:8px;height:8px;background:#DCEBD4;margin-right:8px;vertical-align:1px}
+.stat{font-size:11.5px;border:1px solid #333;padding:4px 8px;border-radius:2px;margin-left:6px;color:#C9C9C9;font-variant-numeric:tabular-nums}
+.wrap{max-width:560px;margin:auto;padding:16px}
+.card{background:#141414;border:1px solid #262626;border-radius:3px;padding:18px;margin-bottom:14px;animation:up .35s ease}
+.card.g{border-left:3px solid #DCEBD4}
+.card.r{border-left:3px solid #F0D8CE}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{margin:2px 0 10px;font-size:20px;font-weight:600;letter-spacing:-.01em;color:#FFF}
+h3{margin:0 0 10px;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8A8A8A}
+.btn{display:block;width:100%;border:1px solid #DCEBD4;border-radius:3px;padding:14px;font-size:15px;font-weight:600;background:#DCEBD4;color:#0B0B0B;margin-top:10px;cursor:pointer;font-family:inherit}
+.btn:active{background:#C6D9BC}
+.btn.alt{background:transparent;color:#F5F5F5;border-color:#3A3A3A}
+.btn.alt:active{background:#1E1E1E}
+.btn.p{background:#F0D8CE;border-color:#F0D8CE;color:#0B0B0B}
+.btn.p:active{background:#E2C6B9}
+.opt{display:block;width:100%;text-align:left;padding:13px;margin:8px 0;border:1px solid #2E2E2E;border-radius:3px;background:#141414;color:#F5F5F5;font-size:15px;font-family:inherit;cursor:pointer;line-height:1.4}
+.opt:active{background:#1E1E1E}
+.opt.ok{background:#1B2418;border-color:#DCEBD4;color:#DCEBD4;font-weight:600}
+.opt.bad{background:#241A16;border-color:#F0D8CE;color:#F0D8CE}
+.opt[disabled]{opacity:.35}
+pre{background:#0F0F0F;border:1px solid #262626;border-left:2px solid #DCEBD4;padding:12px;border-radius:2px;overflow:auto;font-size:12.5px;line-height:1.6;color:#E8E8E8;font-family:ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+.k{color:#DCEBD4;font-weight:600}
+.s{color:#F0D8CE}
+.c{color:#6E6E6E;font-style:italic}
+.hook{background:#1A1512;border:1px solid #3A2C25;border-left:2px solid #F0D8CE;border-radius:2px;padding:12px 14px;font-size:14px;line-height:1.5;color:#F0D8CE;margin-top:12px}
+.hook:before{content:"MEMORY HOOK";display:block;font-size:9.5px;letter-spacing:.14em;font-weight:700;color:#8A6A5A;margin-bottom:5px}
+ul.kp{padding-left:18px;line-height:1.7;font-size:15px;margin:10px 0 0;color:#DEDEDE}
+ul.kp li{margin-bottom:6px}
+ul.kp b{color:#DCEBD4;font-weight:600}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0B0B0B;border-top:1px solid #262626;z-index:5}
+nav button{flex:1;background:none;border:0;color:#6E6E6E;padding:9px 0 13px;font-size:10px;font-family:inherit;letter-spacing:.08em;text-transform:uppercase;font-weight:600;cursor:pointer}
+nav button span{display:block;font-size:17px;margin-bottom:3px;letter-spacing:0}
+nav button.on{color:#DCEBD4;box-shadow:inset 0 2px 0 #DCEBD4}
+.prog{height:5px;background:#242424;overflow:hidden;margin:10px 0}
+.prog i{display:block;height:100%;background:#DCEBD4;transition:width .5s}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.days div{aspect-ratio:1;border:1px solid #262626;display:flex;align-items:center;justify-content:center;font-size:11px;color:#5E5E5E}
+.days .d{background:#1B2418;border-color:#DCEBD4;color:#DCEBD4;font-weight:700}
+.days .today{outline:1px solid #F0D8CE;outline-offset:1px}
+.flip{perspective:900px;height:220px;margin:12px 0}
+.fi{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.f .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border:1px solid #2E2E2E;border-radius:3px;padding:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;line-height:1.45}
+.fa{background:#141414;color:#F5F5F5;border-top:2px solid #DCEBD4}
+.fb{background:#1A1512;color:#F0D8CE;transform:rotateY(180deg);font-size:14px;border-top:2px solid #F0D8CE}
+.row{display:flex;gap:8px}
+.row .btn{font-size:13px;padding:12px 6px}
+input.fill{width:100%;padding:12px;border:1px solid #3A3A3A;border-radius:3px;background:#0F0F0F;color:#F5F5F5;font-size:15px;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:4px}
+input.fill:focus{outline:none;border-color:#DCEBD4}
+.anim{background:#0F0F0F;border:1px solid #262626;border-radius:3px;height:190px;position:relative;overflow:hidden;margin:12px 0}
+.lbl{position:absolute;font-size:11px;color:#8A8A8A;line-height:1.4}
+.lbl b{color:#DCEBD4}
+.ball{position:absolute;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#0B0B0B}
+.funnel{position:absolute;left:50%;top:58px;transform:translateX(-50%);width:0;height:0;border-left:70px solid transparent;border-right:70px solid transparent;border-top:58px solid #1B2418}
+@keyframes drop{0%{top:-30px;opacity:1}45%{top:70px}100%{top:200px;opacity:1}}
+@keyframes reject{0%{top:-30px}45%{top:55px;opacity:1}100%{top:40px;left:-40px;opacity:0}}
+.box{position:absolute;border-radius:2px;padding:8px 10px;font-size:11.5px;font-weight:600;text-align:center;line-height:1.3;border:1px solid #3A3A3A;background:#141414;color:#F5F5F5}
+.box.g{border-color:#DCEBD4;color:#DCEBD4;background:#1B2418}
+.box.p{border-color:#F0D8CE;color:#F0D8CE;background:#1A1512}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes slide{0%{left:6%}100%{left:70%}}
+@keyframes fadeSeq{0%,18%{opacity:.25}28%,100%{opacity:1}}
+@keyframes stamp{0%{transform:translateY(-30px);opacity:0}60%{transform:translateY(0);opacity:1}100%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.confetti{position:fixed;top:-10px;width:8px;height:12px;z-index:99;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.small{font-size:13px;color:#8A8A8A;line-height:1.55}
+a{color:#DCEBD4;text-decoration:underline;text-underline-offset:2px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#1A1A1A;padding:1px 4px;border:1px solid #2E2E2E;color:#DCEBD4}
+</style></head><body>
+<header><b><span class="mark"></span>RevitCode Daily</b><div><span class="stat" id="streak">0 day</span><span class="stat" id="xp">0 pts</span></div></header>
+<div class="wrap" id="app"></div>
+<nav>
+<button id="n-home" onclick="go('home')"><span>&#9632;</span>Today</button>
+<button id="n-path" onclick="go('path')"><span>&#9776;</span>Path</button>
+<button id="n-review" onclick="go('review')"><span>&#9635;</span>Review</button>
+<button id="n-code" onclick="go('code')"><span>&#9000;</span>Drill</button>
+</nav>
+<script>
+/* ================= ANIMATED CONCEPT VISUALS ================= */
+const A={
+funnel:()=>{let h='<div class="anim"><div class="lbl" style="left:10px;top:8px">All elements in the document</div><div class="funnel"></div><div class="lbl" style="left:50%;top:122px;transform:translateX(-50%)">.OfCategory(OST_Walls)</div><div class="lbl" style="right:10px;bottom:8px">Only walls pass</div>';
+const items=[['W','#DCEBD4',1],['D','#F0D8CE',0],['W','#DCEBD4',1],['F','#F0D8CE',0],['W','#DCEBD4',1],['R','#F0D8CE',0]];
+items.forEach((x,i)=>h+=`<div class="ball" style="background:${x[1]};left:calc(50% - 13px);animation:${x[2]?'drop':'reject'} 2.4s ${i*.5}s infinite">${x[0]}</div>`);return h+'</div><p class="small">W = Wall, D = Door, F = Floor, R = Room. The collector is a funnel: only matching elements come out.</p>'},
+trans:()=>`<div class="anim">${['t.Start()','Modify model','t.Commit()','Saved to Undo'].map((s,i)=>`<div class="box ${['g','p','g',''][i]}" style="left:${6+i*23}%;top:78px;width:21%;animation:fadeSeq 4s ${i*.8}s infinite, pulse 4s ${i*.8}s infinite">${s}</div>`).join('')}<div class="lbl" style="left:10px;top:10px">Document is locked outside a transaction</div><div class="lbl" style="left:10px;bottom:10px">No Commit means the change is rolled back</div></div>`,
+tree:()=>`<div class="anim">${[['UIApplication',8,'g'],['UIDocument',40,'p'],['Document',72,'g'],['Element',104,'p'],['Parameter',136,'g']].map((x,i)=>`<div class="box ${x[2]}" style="left:${10+i*14}%;top:${x[1]}px;animation:stamp .6s ${i*.4}s both">${x[0]}</div>`).join('')}<div class="lbl" style="right:10px;top:10px">drill down</div></div>`,
+units:()=>`<div class="anim"><div class="box p" style="top:40px;left:6%">3000 mm</div><div class="box g" style="top:40px;left:70%;animation:pulse 2s infinite">9.8425 ft</div><div class="ball" style="background:#F5F5F5;top:46px;animation:slide 2s infinite alternate">&#8594;</div><div class="lbl" style="left:10px;top:112px">UnitUtils.ConvertToInternalUnits(3000, UnitTypeId.Millimeters)</div><div class="lbl" style="left:10px;top:142px">Revit stores length internally in <b>feet</b>.</div></div>`,
+klass:()=>`<div class="anim"><div class="box g" style="left:8%;top:20px">class Door<br><small>blueprint</small></div>${[0,1,2].map(i=>`<div class="box p" style="left:${40+i*18}%;top:100px;animation:stamp .7s ${0.5+i*.5}s both">door${i+1}</div>`).join('')}<div class="lbl" style="left:45%;top:30px">new Door() creates objects</div></div>`,
+loop:()=>`<div class="anim"><div style="position:absolute;left:50%;top:66px;transform:translateX(-50%);width:62px;height:62px;border:2px dashed #DCEBD4;border-radius:50%;animation:spin 3s linear infinite"></div><div class="lbl" style="left:50%;top:90px;transform:translateX(-50%);font-size:13px;color:#DCEBD4;font-weight:700">i++</div><div class="lbl" style="left:10px;top:10px">foreach (Wall w in walls) { ... }</div><div class="lbl" style="left:10px;bottom:10px">The body runs once per item</div></div>`,
+linq:()=>{let h='<div class="anim"><div class="lbl" style="left:10px;top:8px">list.Where(x =&gt; x.Height &gt; 3)</div>';[1,5,2,6,4].forEach((n,i)=>h+=`<div class="ball" style="background:${n>3?'#DCEBD4':'#F0D8CE'};left:${10+i*16}%;top:60px;animation:${n>3?'pulse':'reject'} 2.5s ${i*.3}s infinite">${n}</div>`);return h+'<div class="lbl" style="left:10px;bottom:10px">Green kept (&gt;3) &nbsp; Pink filtered out</div></div>'},
+addin:()=>`<div class="anim">${[['Revit starts','g'],['reads .addin XML','p'],['loads your DLL','g'],['button or command','p']].map((x,i)=>`<div class="box ${x[1]}" style="left:8%;width:84%;top:${10+i*44}px;animation:stamp .5s ${i*.5}s both">${i+1}. ${x[0]}</div>`).join('')}</div>`,
+event:()=>`<div class="anim"><div class="box p" style="left:5%;top:30px;width:26%">Modeless<br>window</div><div class="box g" style="left:37%;top:30px;width:26%;animation:pulse 1.5s infinite">ExternalEvent<br>.Raise()</div><div class="box" style="left:69%;top:30px;width:26%">Revit API<br>safe</div><div class="lbl" style="left:10px;top:120px">Window calling the API directly fails.</div><div class="lbl" style="left:10px;top:145px">Window &#8594; ExternalEvent &#8594; Handler.Execute()</div></div>`,
+};
+const C=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\b(public|class|using|new|var|return|string|int|double|bool|foreach|in|if|void|interface|ref)\b/g,'<span class="k">$1</span>').replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/(\/\/.*)/g,'<span class="c">$1</span>');
+/* ================= LESSONS ================= */
+const L=[
+{t:"Variables & Types",a:"units",kp:["<b>int</b> whole numbers, <b>double</b> decimals, <b>string</b> text, <b>bool</b> true or false","Revit lengths are <b>double</b> values in <b>feet</b>","Use <code>var</code> when the type is obvious"],
+code:`int floors = 12;\ndouble h = 3.6;      // Revit expects FEET\nstring name = "Level 01";\nbool ok = true;`,hook:"Revit thinks in feet. Convert millimetres before you pass them to the API.",
+q:[["Type for 3.6?",["int","double","string"],1],["Revit internal length unit?",["mm","m","ft"],2]],
+f:[["Revit internal length unit?","Decimal feet"],["Convert mm to internal units?","UnitUtils.ConvertToInternalUnits(v, UnitTypeId.Millimeters)"]],
+fill:["double h = UnitUtils.____(3000, UnitTypeId.Millimeters);","ConvertToInternalUnits"]},
+{t:"Loops & Conditions",a:"loop",kp:["<b>if</b> decides, <b>for</b> and <b>foreach</b> repeat","foreach is the most used loop over Revit elements","<b>break</b> exits the loop, <b>continue</b> skips one item"],
+code:`foreach (Wall w in walls)\n{\n    if (w.Width > 0.5) count++;\n}`,hook:"foreach means: for each thing in the bag, do this.",
+q:[["Loop best for each element in a list?",["while","foreach","switch"],1]],f:[["Skip to the next loop item?","continue"],["Exit a loop early?","break"]],fill:["____ (Wall w in walls) { }","foreach"]},
+{t:"Classes & Objects",a:"klass",kp:["A <b>class</b> is a blueprint","<b>new</b> creates an object (an instance)","Properties hold data, methods do work"],
+code:`public class Door\n{\n    public string Mark { get; set; }\n    public double Width { get; set; }\n}\nvar d = new Door { Mark = "D01", Width = 0.9 };`,hook:"A class is a family type; an object is a placed instance.",
+q:[["Keyword that creates an object?",["make","new","class"],1]],f:[["Class versus object?","Class is the blueprint (type); object is an instance created with new"]],fill:["var d = ___ Door();","new"]},
+{t:"Interfaces",a:"klass",kp:["An interface is a <b>contract</b> a class must fulfil","Revit commands implement <b>IExternalCommand</b>","Revit applications implement <b>IExternalApplication</b>"],
+code:`public class Hello : IExternalCommand\n{\n    public Result Execute(ExternalCommandData d,\n        ref string msg, ElementSet els)\n    { return Result.Succeeded; }\n}`,hook:"Sign the contract IExternalCommand and you must write Execute().",
+q:[["Method required by IExternalCommand?",["Run","Execute","OnStartup"],1]],f:[["Interface for a Revit command?","IExternalCommand, method Execute"],["Interface for ribbon and startup?","IExternalApplication, methods OnStartup and OnShutdown"]],fill:["public class Hello : ____","IExternalCommand"]},
+{t:"Lists & LINQ",a:"linq",kp:["<b>List&lt;T&gt;</b> holds many items","<b>Where</b> filters, <b>Select</b> transforms, <b>OrderBy</b> sorts","<b>ToList()</b> runs the query"],
+code:`var tall = walls\n    .Where(w => w.Height > 3)\n    .OrderBy(w => w.Name)\n    .ToList();`,hook:"Where asks which ones. Select asks show me what.",
+q:[["LINQ method to filter?",["Select","Where","Sum"],1]],f:[["Where versus Select?","Where filters items; Select transforms each item"]],fill:["walls.____(w => w.Height > 3)","Where"]},
+{t:"Add-in Anatomy",a:"addin",kp:["An add-in is a <b>DLL</b> plus a <b>.addin</b> manifest","Manifest folder: %AppData%\\Autodesk\\Revit\\Addins\\20XX","Reference RevitAPI.dll and RevitAPIUI.dll with Copy Local set to False","Revit 2025 and later use .NET 8; Revit 2024 and earlier use .NET Framework 4.8"],
+code:`<AddIn Type="Command">\n  <Assembly>MyAddin.dll</Assembly>\n  <FullClassName>MyAddin.Hello</FullClassName>\n  <AddInId>NEW-GUID</AddInId>\n</AddIn>`,hook:"The .addin file is the ID card Revit reads before it lets your DLL in.",
+q:[["Copy RevitAPI.dll to the output folder?",["Yes","No"],1],["Revit 2025 add-ins target which runtime?",[".NET 8",".NET Framework 4.8"],0]],f:[["Two parts of an add-in?","A compiled DLL plus a .addin XML manifest"],["Where do .addin files go?","%AppData%\\Autodesk\\Revit\\Addins\\<year>"]],fill:["<AddIn Type=\"____\">","Command"]},
+{t:"App, Document, Element",a:"tree",kp:["<b>UIApplication</b> is the Revit session","<b>UIDocument</b> is what the user sees, including selection","<b>Document</b> is the model database","<b>Element</b> leads to <b>Parameter</b>"],
+code:`UIDocument uidoc = data.Application.ActiveUIDocument;\nDocument doc = uidoc.Document;\nElement e = doc.GetElement(id);`,hook:"UI is what you see; the Document is what is stored.",
+q:[["Which object is the model database?",["UIDocument","Document","Element"],1]],f:[["Get the Document inside a command?","commandData.Application.ActiveUIDocument.Document"]],fill:["Element e = doc.____(id);","GetElement"]},
+{t:"FilteredElementCollector",a:"funnel",kp:["The standard way to find elements","Apply quick filters first: OfCategory or OfClass","WhereElementIsNotElementType() returns instances only"],
+code:`var walls = new FilteredElementCollector(doc)\n    .OfCategory(BuiltInCategory.OST_Walls)\n    .WhereElementIsNotElementType()\n    .ToElements();`,hook:"The collector is a funnel: pour the model in, only matches come out.",
+q:[["Which call returns placed instances only?",["OfClass","WhereElementIsNotElementType","ToList"],1]],f:[["Category enum for walls?","BuiltInCategory.OST_Walls"],["Faster filter, LINQ or OfCategory?","OfCategory and OfClass quick filters, applied before LINQ"]],fill:["new ____(doc).OfCategory(BuiltInCategory.OST_Doors)","FilteredElementCollector"]},
+{t:"Transactions",a:"trans",kp:["Every model change needs a Transaction","Start, make the change, Commit","Wrap it in <b>using</b> so it is disposed","Attribute: [Transaction(TransactionMode.Manual)]"],
+code:`using (var t = new Transaction(doc, "Rename"))\n{\n    t.Start();\n    e.Name = "New";\n    t.Commit();\n}`,hook:"A transaction is a vault: open it, change, lock it. No vault, no change.",
+q:[["Changing a parameter without a transaction will...",["work","throw an exception"],1]],f:[["Three steps of a Transaction?","Start(), modify, Commit()"]],fill:["t.Start(); ...; t.____();","Commit"]},
+{t:"Parameters",a:"tree",kp:["LookupParameter for project and shared parameters","get_Parameter(BuiltInParameter.X) for built-ins, language independent","AsString, AsDouble, AsInteger, AsElementId to read","Set(value) inside a Transaction"],
+code:`Parameter p = e.LookupParameter("Comments");\nstring v = p?.AsString();\np.Set("Checked");   // inside a Transaction`,hook:"Read with As..., write with Set.",
+q:[["Language independent way to get a built-in parameter?",["LookupParameter","get_Parameter(BuiltInParameter)"],1]],f:[["Read a numeric length parameter?","p.AsDouble(), returned in feet"]],fill:["p.____(\"Checked\");","Set"]},
+{t:"Selection & Picking",a:"tree",kp:["uidoc.Selection.GetElementIds() returns the current selection","PickObject lets the user click one element","ISelectionFilter limits what can be picked"],
+code:`Reference r = uidoc.Selection.PickObject(\n    ObjectType.Element, "Pick a wall");\nElement el = doc.GetElement(r);`,hook:"PickObject hands you a reference; trade it at GetElement for the element.",
+q:[["PickObject returns which type?",["Element","Reference","XYZ"],1]],f:[["Limit picking to walls?","Implement ISelectionFilter and pass it to PickObject"]],fill:["uidoc.Selection.____(ObjectType.Element)","PickObject"]},
+{t:"Creating Elements",a:"units",kp:["XYZ points are in feet","Line.CreateBound(p1, p2) builds the geometry","Wall.Create(doc, line, levelId, false)"],
+code:`var line = Line.CreateBound(new XYZ(0,0,0), new XYZ(20,0,0));\nWall.Create(doc, line, level.Id, false);`,hook:"Point, then line, then wall: dot, stroke, build.",
+q:[["XYZ(20,0,0) is 20 what?",["mm","metres","feet"],2]],f:[["Create a line between two points?","Line.CreateBound(p1, p2)"]],fill:["Line.____(p1, p2)","CreateBound"]},
+{t:"Ribbon Buttons",a:"addin",kp:["IExternalApplication.OnStartup builds the user interface","CreateRibbonTab, then CreateRibbonPanel, then AddItem","PushButtonData points to your command class"],
+code:`a.CreateRibbonTab("DAR Tools");\nvar p = a.CreateRibbonPanel("DAR Tools", "QA");\np.AddItem(new PushButtonData("b","Hello",\n    path, "MyAddin.Hello"));`,hook:"Tab, then panel, then button, exactly like Revit's own ribbon.",
+q:[["The ribbon is created in which method?",["Execute","OnStartup"],1]],f:[["Ribbon order?","Tab, then Panel, then PushButton"]],fill:["a.____(\"DAR Tools\");","CreateRibbonTab"]},
+{t:"Modeless UI & ExternalEvent",a:"event",kp:["Modal dialogs shown with ShowDialog can call the API","Modeless windows shown with Show cannot, so use ExternalEvent","The handler implements IExternalEventHandler.Execute"],
+code:`var ev = ExternalEvent.Create(new MyHandler());\n// in the button click:\nev.Raise();`,hook:"A modeless window is a visitor: it must ring the doorbell with Raise.",
+q:[["Safe way to call the API from a modeless window?",["Direct call","ExternalEvent.Raise()"],1]],f:[["Interface for an ExternalEvent handler?","IExternalEventHandler, with Execute and GetName"]],fill:["ev.____();","Raise"]},
+{t:"Debug like a Pro",a:"tree",kp:["<b>RevitLookup</b> inspects any element's API data","Attach the Visual Studio debugger to Revit.exe","Use the Revit SDK samples and The Building Coder blog","Ask on the Autodesk Revit API Forum"],
+code:`// Breakpoint, then Debug > Attach to Process > Revit.exe\nTaskDialog.Show("Debug", $"Count = {walls.Count}");`,hook:"Stuck? Look it up: RevitLookup shows exactly what the API sees.",
+q:[["Tool to explore element API properties?",["RevitLookup","Dynamo","Navisworks"],0]],f:[["Best known Revit API blog?","The Building Coder, by Jeremy Tammik"]],fill:["TaskDialog.____(\"Title\", \"msg\");","Show"]},
+];
+/* ================= STATE ================= */
+const K='rcd_v3';let S=JSON.parse(localStorage.getItem(K)||'null')||{xp:0,done:{},days:[],cards:{}};
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const today=()=>new Date().toISOString().slice(0,10);
+const dayDiff=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+function streak(){let s=0,d=new Date();const set=new Set(S.days);for(;;){const k=d.toISOString().slice(0,10);if(set.has(k)){s++;d.setDate(d.getDate()-1)}else if(s==0&&k==today()){d.setDate(d.getDate()-1)}else break}return s}
+function hdr(){document.getElementById('streak').textContent=streak()+' day'+(streak()==1?'':'s');document.getElementById('xp').textContent=S.xp+' pts'}
+function confetti(){for(let i=0;i<36;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#DCEBD4','#F0D8CE','#F5F5F5','#8FAF7C','#C09A87'][i%5];c.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2500)}}
+function vib(){navigator.vibrate&&navigator.vibrate(25)}
+const CARDS=[];L.forEach((l,i)=>l.f.forEach((f,j)=>CARDS.push({id:i+'_'+j,li:i,q:f[0],a:f[1]})));
+const INT=[0,1,2,4,8,16,32];
+function due(){return CARDS.filter(c=>S.done[c.li]!==undefined).filter(c=>{const s=S.cards[c.id];return !s||dayDiff(s.d,today())>=INT[s.b]})}
+function nextLesson(){for(let i=0;i<L.length;i++)if(S.done[i]===undefined)return i;return -1}
+const $=h=>document.getElementById('app').innerHTML=h;
+function go(v,a){['home','path','review','code'].forEach(x=>document.getElementById('n-'+x).classList.toggle('on',x==v));window.scrollTo(0,0);V[v](a);hdr()}
+const V={
+home(){const n=nextLesson(),d=due().length,doneToday=S.days.includes(today()),pct=Math.round(100*Object.keys(S.done).length/L.length);
+let cal='';for(let i=6;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const k=x.toISOString().slice(0,10);cal+=`<div class="${S.days.includes(k)?'d':''} ${i==0?'today':''}">${'SMTWTFS'[x.getDay()]}</div>`}
+$(`<div class="card"><h3>Daily practice</h3><h2>${doneToday?'Today is complete':'Ready for today'}</h2><div class="small">Course progress ${pct}%</div><div class="prog"><i style="width:${pct}%"></i></div><div class="days">${cal}</div></div>
+${n>=0?`<div class="card g"><h3>Today's lesson &middot; Day ${n+1}</h3><h2>${L[n].t}</h2>${A[L[n].a]()}<button class="btn" onclick="go('lesson',${n})">Start lesson, about 5 minutes</button></div>`:`<div class="card g"><h2>All lessons complete</h2><p class="small">Keep the streak going with Review and Drill.</p></div>`}
+<div class="card r"><h3>Review</h3><p class="small">${d} card${d==1?'':'s'} due for spaced repetition.</p><button class="btn alt" onclick="go('review')">Review now</button></div>
+<div class="card small">On your phone, use Share then Add to Home Screen to install this as an app. Progress is saved on this device.</div>`)},
+path(){$(`<div class="card"><h3>Learning path</h3><h2>16 lessons</h2>${L.map((l,i)=>{const st=S.done[i]!==undefined?'Done':i==nextLesson()?'Next':'Locked';return `<button class="opt" ${st=='Locked'?'disabled':''} onclick="go('lesson',${i})"><b>Day ${i+1}</b> &middot; ${l.t} <span class="small" style="float:right">${st}</span></button>`}).join('')}</div>`)},
+lesson(i){const l=L[i];let step=0;
+const steps=[
+()=>`<h3>Step 1 of 4 &middot; See it</h3><h2>${l.t}</h2>${A[l.a]()}<ul class="kp">${l.kp.map(k=>`<li>${k}</li>`).join('')}</ul>`,
+()=>`<h3>Step 2 of 4 &middot; Code it</h3><pre>${C(l.code)}</pre><div class="hook">${l.hook}</div>`,
+()=>`<h3>Step 3 of 4 &middot; Check it</h3>${l.q.map(q=>`<p><b>${q[0]}</b></p>${q[1].map((o,k)=>`<button class="opt" onclick="pick(this,${k==q[2]})">${o}</button>`).join('')}`).join('')}`,
+()=>`<h3>Step 4 of 4 &middot; Type it</h3><p class="small">Recall the missing word from memory.</p><pre>${C(l.fill[0])}</pre><input class="fill" id="fi" placeholder="type the missing word" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn alt" onclick="chk('${l.fill[1]}')">Check</button><div id="fr"></div>`];
+const draw=()=>{$(`<div class="prog"><i style="width:${(step+1)*25}%"></i></div><div class="card">${steps[step]()}</div><button class="btn" id="nx">${step<3?'Continue':'Finish lesson'}</button>`);document.getElementById('nx').onclick=()=>{vib();if(step<3){step++;draw();window.scrollTo(0,0)}else{if(S.done[i]===undefined){S.done[i]=today();S.xp+=50}if(!S.days.includes(today()))S.days.push(today());save();confetti();go('home')}}};
+draw()},
+review(){const q=due();if(!q.length){$(`<div class="card g"><h2>Nothing due</h2><p class="small">Cards return after 1, 2, 4, 8, 16 and 32 days, which is what moves them into long-term memory.</p>${Object.keys(S.done).length?'':'<p class="small">Finish a lesson first to unlock cards.</p>'}</div>`);return}
+const c=q[0];$(`<div class="card"><h3>${q.length} due &middot; from ${L[c.li].t}</h3><div class="flip" id="fl" onclick="this.classList.toggle('f');vib()"><div class="fi"><div class="fa">${c.q}<br><br><span class="small">tap to flip</span></div><div class="fb">${c.a}</div></div></div>
+<div class="row"><button class="btn alt" onclick="rate('${c.id}',0)">Again</button><button class="btn alt" onclick="rate('${c.id}',1)">Good</button><button class="btn p" onclick="rate('${c.id}',2)">Easy</button></div></div>`)},
+code(){const pool=L.filter((l,i)=>S.done[i]!==undefined);if(!pool.length){$(`<div class="card"><h2>Code drill</h2><p class="small">Finish your first lesson to unlock drills.</p></div>`);return}
+const l=pool[Math.floor(Math.random()*pool.length)];$(`<div class="card"><h3>Code drill &middot; ${l.t}</h3><p class="small">Type the missing word from memory.</p><pre>${C(l.fill[0])}</pre><input class="fill" id="fi" autocapitalize="off" autocomplete="off" spellcheck="false"><button class="btn" onclick="chk('${l.fill[1]}',1)">Check</button><div id="fr"></div><button class="btn alt" onclick="go('code')">Next drill</button></div>`)}
+};
+function pick(b,ok){if(b.parentNode.querySelector('.ok'))return;b.classList.add(ok?'ok':'bad');vib();if(ok){S.xp+=10;save();hdr()}}
+function chk(ans,drill){const v=document.getElementById('fi').value.trim(),ok=v.toLowerCase()==ans.toLowerCase();document.getElementById('fi').style.borderColor=ok?'#DCEBD4':'#F0D8CE';
+document.getElementById('fr').innerHTML=ok?'<p class="small" style="color:#DCEBD4"><b>Correct.</b> +10 points</p>':`<p class="small" style="color:#F0D8CE"><b>Answer:</b> <code>${ans}</code></p>`;if(ok){S.xp+=10;if(drill&&!S.days.includes(today()))S.days.push(today());save();hdr()}vib()}
+function rate(id,r){const s=S.cards[id]||{b:0};s.b=r==0?0:Math.min(INT.length-1,s.b+r);s.d=today();S.cards[id]=s;S.xp+=5;if(!S.days.includes(today()))S.days.push(today());save();go('review')}
+go('home');
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=document.createElement('button');b.className='btn';b.textContent='Install app';b.style.cssText='position:fixed;bottom:88px;left:16px;right:16px;width:auto;z-index:9';b.onclick=()=>{dp.prompt();b.remove()};document.body.appendChild(b)});
+</script></body></html>
